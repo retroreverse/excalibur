@@ -1,0 +1,8 @@
+%PHARLAP%\BC3\LIB\C0PHDLL %PHARLAP%\BC3\LIB\FPDMY  +
+xclibur       +
+xcltravl      +
+xcltaxes
+..\xclibur
+..\xclibur /m
+%PHARLAP%\BC3\LIB\PHAPI I:\BORLANDC\LIB\MATHH GALIMP MSGIMP GSBLIMP %PHARLAP%\BC3\LIB\BCH286 /Twd /s /n
+..\xclibur

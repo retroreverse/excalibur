@@ -1,0 +1,35 @@
+/*  Message-number definitions derived from "XCLIBRSA.MSG"  */
+
+#define KEYREQRD 1
+#define FLATRATE 2
+#define TELLUSRF 3
+#define CRDTRATE 4
+#define TELLUSRC 5
+#define VALIDATN 6
+#define AUDECHO 8
+#define CNTYFILE 9
+#define DATAFILE 10
+#define TOWNFILE 11
+#define MSGFILE 12
+#define BOOKFILE 13
+#define PNLTYFIL 14
+#define NEWSFILE 15
+#define BMKNTBUY 16
+#define BMKTPRIC 17
+#define BMPTNBUY 18
+#define BMPTNSEL 19
+#define COURSTOR 20
+#define CUTPRIC 21
+#define DRAGNMAX 22
+#define DRAGNMIN 23
+#define DRGNMOVS 24
+#define DRGNODDS 25
+#define KNTBUY 26
+#define KNTPRIC 27
+#define KKNTPRIC 28
+#define MSGLIFE 29
+#define NEWSLIFE 30
+#define PLYRINAC 31
+#define PTIONBUY 32
+#define PTIONSEL 33
+#define THUGPRIC 34
