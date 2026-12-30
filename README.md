@@ -48,4 +48,4 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
     - PLED95 and RDMS95 (`XCLPLEDT`, `XCLRDMSG`, `BTRV`, `XCLRECS` in `src/1995`) were not redone here: they are copies of the
     - `TURCBTRV.C` is Btrieve's Turbo C interface of 1990, reconstructed; `FILES.C`, `FILES2.C`, `_NFILE.H` are Borland's.
     - The programs were compared, not run.
-
+- **256-Line DOS Testing (`node-cap-retest`):** Scales cleanly to 256/256 concurrent live gameplay (`M5/Camelot`) with zero GPFs.
