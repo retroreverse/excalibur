@@ -16,17 +16,17 @@ int read_file(), update();
 /* one key of the file, as the stat operation of Btrieve reports it */
 
 struct KeySpecType {
-   int  keyPos;
-   int  keyLen;
-   int  keyFlag;
-   long keyTotal;
-   char keyType;
-   char reserve1[5];
+   int  keyPos; /* Byte position of the indexed field. */
+   int  keyLen; /* Length of the key in bytes. */
+   int  keyFlag; /* Btrieve key attribute flags. */
+   long keyTotal; /* Count of unique keys reported by Btrieve. */
+   char keyType; /* Btrieve extended key type. */
+   char reserve1[5]; /* Reserved key specification bytes. */
    };
 /* and the file itself */
 struct StatData {
-   int  recordLen;
-   int  pageSize;
+   int  recordLen; /* Record length reported by Btrieve. */
+   int  pageSize; /* Database page size in bytes. */
    int  indexCount;
    long recordTotal;
    int  fileFlags;
@@ -37,12 +37,12 @@ struct StatData {
    };
 
 struct StatData StatBuff;
-struct userspecific Arthur;
+struct userspecific Arthur; /* Current player record read from the file. */
 char P_B[128], filename[38], keybuf[30];
-int Alen;
-
+int Alen; /* Record buffer length passed to Btrieve. */
+/* Run the offline upgrade of the player database to the 2.1 record layout. */
 void main() {
-  char reply;
+  char reply; /* Response to the opening prompt. */
 
 
   printf("\x1b[1;33m");
@@ -93,7 +93,7 @@ void main() {
   printf("\x1b[37m");
   printf("\x1b[40m");
 }
-
+/* Open the player database and visit each record for conversion. */
 int read_file() {
   char k, a;
   puts("Enter path\\file (default: \\wgserv\\xclibr!\\xclplyrs.dat)\n");
@@ -136,7 +136,7 @@ int read_file() {
     }
   return(0);
 }
-
+/* Clear the newly assigned flags and free-joust fields in the saved record. */
 int update() {
   char mark_for_delete = 0;
   int w = 99, k;

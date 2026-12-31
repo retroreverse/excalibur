@@ -19,17 +19,17 @@ int read_file(), update(), refresh();
 #include "turcbtrv.c"
 
 struct KeySpecType {
-   int  keyPos;
-   int  keyLen;
-   int  keyFlag;
-   long keyTotal;
-   char keyType;
-   char reserve1[5];
+   int  keyPos; /* Byte position of the indexed field. */
+   int  keyLen; /* Length of the key in bytes. */
+   int  keyFlag; /* Btrieve key attribute flags. */
+   long keyTotal; /* Count of unique keys reported by Btrieve. */
+   char keyType; /* Btrieve extended key type. */
+   char reserve1[5]; /* Reserved key specification bytes. */
    };
 
 struct StatData {
-   int  recordLen;
-   int  pageSize;
+   int  recordLen; /* Record length reported by Btrieve. */
+   int  pageSize; /* Database page size in bytes. */
    int  indexCount;
    long recordTotal;
    int  fileFlags;
@@ -40,12 +40,12 @@ struct StatData {
    };
 
 struct StatData StatBuff;
-struct userspecific Arthur;
+struct userspecific Arthur; /* Current player record read from the file. */
 char P_B[128], filename[38], keybuf[30];
-int Alen;
-
+int Alen; /* Record buffer length passed to Btrieve. */
+/* Run the player record editor from its opening prompt. */
 void main() {
-  char reply;
+  char reply; /* Response to the opening prompt. */
 
 
   printf("\x1b[1;33m");
@@ -96,7 +96,7 @@ void main() {
   printf("\x1b[37m");
   printf("\x1b[40m");
 }
-
+/* Open the player database and walk its records for editing. */
 int read_file() {
 
 
@@ -171,7 +171,7 @@ int read_file() {
 
   return(0);
 }
-
+/* Redisplay the edited player and ask whether to continue editing. */
 int refresh() {
 /*  shows the player again after a change, and asks for the next one:
     0  leave this player, 1  leave the program, 2  another change     */
@@ -200,7 +200,7 @@ int refresh() {
   if (query != 'N') return(2);
   return(0);
 }
-
+/* Apply the selected field change or delete the current player record. */
 int update() {
 /*  asks for an item, explains it, and changes it if the sysop agrees;
     then writes the record.  Returns 1 to leave the program. */

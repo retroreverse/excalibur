@@ -13,17 +13,17 @@
 
 
 struct KeySpecType {
-   int  keyPos;
-   int  keyLen;
-   int  keyFlag;
-   long keyTotal;
-   char keyType;
-   char reserve1[5];
+   int  keyPos; /* Byte position of the indexed field. */
+   int  keyLen; /* Length of the key in bytes. */
+   int  keyFlag; /* Btrieve key attribute flags. */
+   long keyTotal; /* Count of unique keys reported by Btrieve. */
+   char keyType; /* Btrieve extended key type. */
+   char reserve1[5]; /* Reserved key specification bytes. */
    };
 
 struct StatData {
-   int  recordLen;
-   int  pageSize;
+   int  recordLen; /* Record length reported by Btrieve. */
+   int  pageSize; /* Database page size in bytes. */
    int  indexCount;
    long recordTotal;
    int  fileFlags;
@@ -39,7 +39,7 @@ struct msgbuf {
    } Msgbuf;
 
 struct StatData StatBuff;
-
+/* Display the pending messages from the Btrieve file and offer to delete each one. */
 void main() {
   char reply, k, P_B[128], filename[38], whatnow, keybuf[31];
   int Alen, Blen, Longlen;

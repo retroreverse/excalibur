@@ -15,17 +15,17 @@ struct town {                       /* XCLCITYS.DAT: a city, 38 bytes     */
 
 /* XCLCNTYS.DAT: one place on the map, 32 bytes */
 struct counties {
-   char name[21];
-   enum landscape terrain;
+   char name[21]; /* +0x00 County name. */
+   enum landscape terrain; /* Terrain classification used when displaying the map tile. */
    long knights;                    /* the garrison                       */
    int citynum;                     /* -1 when it is not a city           */
    char location[3];                /* key 0, "A0" to "Z9"                */
    };
 /* XCLMSGS.DAT: a message waiting for a player, 479 bytes */
 struct messages {
-   char Toline[30];
-   char Date[9];
-   char Body[401];
-   char Fromtitle[9];
-   char Fromline[30];
+   char Toline[30]; /* +0x00 Recipient of the waiting message. */
+   char Date[9]; /* +0x1E Date text saved with the message. */
+   char Body[401]; /* +0x27 Message body. */
+   char Fromtitle[9]; /* +0x1B8 Sender's title. */
+   char Fromline[30]; /* +0x1C1 Sender's name. */
    };

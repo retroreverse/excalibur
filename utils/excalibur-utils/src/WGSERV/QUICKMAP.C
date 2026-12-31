@@ -20,16 +20,16 @@ void makedesert(), makeforest(), makemountains(), makeplain(), makeswamp();
 void maketown(), readnames(), savemap();
 
 
-unsigned char row, col, Abort, what;
-int usedrow, array;
-struct counties county[260];
-struct town XCity[60];
+unsigned char row, col, Abort, what; /* Map cursor, exit flag, and selected terrain. */
+int usedrow, array; /* Previous map row and current tile index. */
+struct counties county[260]; /* County records indexed by map coordinate. */
+struct town XCity[60]; /* City records associated with town tiles. */
 char cityname[60][15], desertname[60][25], swampname[60][25], mountainname[60][25], forestname[60][25], plainname[60][25];
-char citycount, desertcount, swampcount, mountaincount, forestcount, plaincount;
-char cpt, dpt, spt, mpt, fpt, ppt;
-
+char citycount, desertcount, swampcount, mountaincount, forestcount, plaincount; /* Counts of names loaded for each terrain. */
+char cpt, dpt, spt, mpt, fpt, ppt; /* Next name index for each terrain. */
+/* Run the map editor and save the selected terrain layout. */
 void main() {
-  div_t locat;
+  div_t locat; /* Column and row quotient and remainder for the map index. */
   cpt = dpt = spt = mpt = fpt = ppt = 0;
   randomize();
   readnames();
@@ -134,10 +134,10 @@ void main() {
 
   savemap();
 }
-
+/* Assign a desert name and draw the terrain at the selected map coordinate. */
 void makedesert() {
-  div_t locat;
-  int column;
+  div_t locat; /* Column and row quotient and remainder for the map index. */
+  int column; /* Console column for the selected tile. */
   char string[31];
   if (dpt >= desertcount) {
     gotoxy(27, 7);
@@ -175,10 +175,10 @@ void makedesert() {
   cputs("D");
   dpt++;
 }
-
+/* Assign a forest name and draw the terrain at the selected map coordinate. */
 void makeforest() {
-  div_t locat;
-  int column;
+  div_t locat; /* Column and row quotient and remainder for the map index. */
+  int column; /* Console column for the selected tile. */
   char string[31];
   if (fpt >= forestcount) {
     gotoxy(27, 7);
@@ -216,10 +216,10 @@ void makeforest() {
   cputs("F");
   fpt++;
 }
-
+/* Assign a mountain name and draw the terrain at the selected map coordinate. */
 void makemountains() {
-  div_t locat;
-  int column;
+  div_t locat; /* Column and row quotient and remainder for the map index. */
+  int column; /* Console column for the selected tile. */
   char string[31];
   if (mpt >= mountaincount) {
     gotoxy(26, 7);
@@ -257,10 +257,10 @@ void makemountains() {
   cputs("M");
   mpt++;
 }
-
+/* Assign a plain name and draw the terrain at the selected map coordinate. */
 void makeplain() {
-  div_t locat;
-  int column;
+  div_t locat; /* Column and row quotient and remainder for the map index. */
+  int column; /* Console column for the selected tile. */
   char string[31];
   if (ppt >= plaincount) {
     gotoxy(27, 7);
@@ -298,10 +298,10 @@ void makeplain() {
   cputs("P");
   ppt++;
 }
-
+/* Assign a swamp name and draw the terrain at the selected map coordinate. */
 void makeswamp() {
-  div_t locat;
-  int column;
+  div_t locat; /* Column and row quotient and remainder for the map index. */
+  int column; /* Console column for the selected tile. */
   char string[31];
   if (spt >= swampcount) {
     gotoxy(27, 7);
@@ -339,10 +339,10 @@ void makeswamp() {
   cputs("S");
   spt++;
 }
-
+/* Assign a town to the selected tile and initialize its city record. */
 void maketown() {
-  div_t locat;
-  int column;
+  div_t locat; /* Column and row quotient and remainder for the map index. */
+  int column; /* Console column for the selected tile. */
   char string[31], icnvrt[4];
   if ((cpt >= citycount) || ((array < 125) && (cpt >= citycount - 1))) {
     gotoxy(27, 7);
@@ -391,7 +391,7 @@ void maketown() {
   cputs("C");
   cpt++;
 }
-
+/* Read the lists of names available to each terrain type. */
 void readnames() {
 /*  The names are lines of at most 13 or 23 characters; the last of each is the end of line. */
   FILE *namefile;
@@ -426,7 +426,7 @@ void readnames() {
     swampname[swampcount][strlen(swampname[swampcount]) - 1] = 0;
   fclose(namefile);
 }
-
+/* Write the county and city records produced by the map editor. */
 void savemap() {
 
   char P_B[128], filename[13], key[3], string[41];

@@ -22,20 +22,20 @@ struct userspecific {
    char gamename[30];               /* the name in the game               */
    char date[9];                    /* the day last played                */
    unsigned int retinue;            /* knights that follow the player     */
-   unsigned int potions;
-   int gooddeeds;
-   unsigned int flags;
-   unsigned int movestoday;
-   unsigned int jouststoday;
-   unsigned int defeatstoday;
+   unsigned int potions; /* Potions in the player's inventory. */
+   int gooddeeds; /* Good deeds credited to the player. */
+   unsigned int flags; /* Packed player status flags. */
+   unsigned int movestoday; /* Moves taken during the current day. */
+   unsigned int jouststoday; /* Jousts entered during the current day. */
+   unsigned int defeatstoday; /* Defeats incurred during the current day. */
    long purse;                      /* gold carried                       */
    int thugnum;                     /* thugs sent after the player,       */
    char thugsender[30];             /* by whom,                           */
    char thugtaunt[76];              /* and with what words                */
    long vault;                      /* gold in the bank                   */
    long map[10];                    /* the places seen, a bit each        */
-   unsigned int flags2;
-   int temp1;
-   unsigned int freejousts;
-   char tempstr[11];
+   unsigned int flags2; /* Additional player status flags introduced in 2.1. */
+   int temp1; /* Spare word in the player record. */
+   unsigned int freejousts; /* Free jousts tracked by the player record. */
+   char tempstr[11]; /* Spare character storage. */
    };

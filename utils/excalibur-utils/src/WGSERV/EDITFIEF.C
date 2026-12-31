@@ -16,17 +16,17 @@ int read_file();
 
 
 struct KeySpecType {
-   int  keyPos;
-   int  keyLen;
-   int  keyFlag;
-   long keyTotal;
-   char keyType;
-   char reserve1[5];
+   int  keyPos; /* Byte position of the indexed field. */
+   int  keyLen; /* Length of the key in bytes. */
+   int  keyFlag; /* Btrieve key attribute flags. */
+   long keyTotal; /* Count of unique keys reported by Btrieve. */
+   char keyType; /* Btrieve extended key type. */
+   char reserve1[5]; /* Reserved key specification bytes. */
    };
 
 struct StatData {
-   int  recordLen;
-   int  pageSize;
+   int  recordLen; /* Record length reported by Btrieve. */
+   int  pageSize; /* Database page size in bytes. */
    int  indexCount;
    long recordTotal;
    int  fileFlags;
@@ -38,9 +38,9 @@ struct StatData {
 
 struct StatData StatBuff;
 struct counties county;
-
+/* Open the county editor and handle the initial operator prompt. */
 void main() {
-  char reply;
+  char reply; /* Response to the opening prompt. */
 
 
   clrscr();
@@ -66,10 +66,10 @@ void main() {
   cputs("End of program.");
   textcolor(7);
 }
-
+/* Open the Btrieve file and edit the county records selected by the operator. */
 int read_file() {
   char k, PB2[128], filename[38], keybuf[30], instr[31];
-  int Alen;
+  int Alen; /* Record buffer length passed to Btrieve. */
   Alen = sizeof(county);
   puts("Enter path\\file (\\wgserv\\xclibr!\\xclcntys.dat) ");
   gets(filename);

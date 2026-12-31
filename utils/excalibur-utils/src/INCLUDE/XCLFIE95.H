@@ -15,8 +15,8 @@ struct town {                       /* XCLCITYS.DAT: a city, 38 bytes     */
 
 /* XCLCNTYS.DAT: one place on the map, 30 bytes */
 struct counties {
-   char name[21];
-   enum landscape terrain;
+   char name[21]; /* +0x00 County name. */
+   enum landscape terrain; /* Terrain classification used when displaying the map tile. */
    int knights;                     /* the garrison                       */
    int citynum;                     /* -1 when it is not a city           */
    char location[3];                /* key 0, "A0" to "Z9"                */
