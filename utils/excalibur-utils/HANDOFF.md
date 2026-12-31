@@ -12,7 +12,7 @@ References are extracted anew from the archives on each run and checked against 
 
 ## Targets
 
-Archives, in `/home/retroreverse/Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Games/Excalibur/`:
+Archives, in `<reference-archive-path> Modules/Games/Excalibur/`:
 A = `Excalibur 2.11 DOS [2b1e9f].zip`, B = `Excalibur 2.11 DOS [542a23].zip`, C = `Excalibur 6.2x DOS.zip`
 (game version 1.9.2, July 1995). The result is `out/<target>/<file>`, the reference `ref/<target>/<file>`.
 
