@@ -59,7 +59,6 @@ through a parameter block on the stack: with interrupt 7Bh for the
 single-user manager, or with interrupt 2Fh for the multi-user one, which
 is repeated (after a pause through interrupt 7Fh) until it accepts the
 request and which hands out a process id on the first call.
-Original address: XCLPLEDT 0000:02C2, XCLRDMSG 0000:02C2.
 */
 int BTRV(                /* make one Btrieve call                */
          int op,         /*   the Btrieve operation              */

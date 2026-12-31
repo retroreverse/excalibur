@@ -56,7 +56,6 @@ and its sender; the sysop is asked "Press Q to quit, D to delete, or any
 other key to continue": Q ends the reader, D deletes the message, anything
 else goes on to the next one.  At the end the file is closed, the program
 says it is done and leaves the console in white on black.
-Original address: 0000:0457.
 */
 void main(void) /* program entry, called from c0        */
 {

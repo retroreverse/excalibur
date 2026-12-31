@@ -47,7 +47,6 @@ escape sequences, as the BBS's own screens do), waits for a key and quits
 on Q.  Anything else starts the record loop.  If the loop cannot open the
 player file the program shows an error and ends; otherwise it says it is
 done.  Either way it leaves the console in white on black.
-Original address: 0000:0457.
 */
 void main(void) /* program entry, called from c0        */
 {
@@ -189,7 +188,6 @@ the file is closed.  Returns -1 if the file could not be opened, otherwise 0
 case shows an error and waits for a key first).
 The screen shown here is the same as show_player_record() draws, with its
 own copy of the texts; the field numbers are the ones the editor asks for.
-Original address: 0000:05CE.
 */
 STATIC int edit_player_file(void) /* go through the player file           */
 {
@@ -297,7 +295,6 @@ The record display.  Clears the screen and shows the record in player_rec as
 record editor calls it after every change so that the sysop sees the new
 values.  Returns 1 if Q was typed, 2 for any key but N, 0 for N.  The
 stand-in King's record shows 0 for its good deeds and its thugs.
-Original address: 0000:0895.
 */
 STATIC int show_player_record(void) /* show the 18 fields, ask what next    */
 {
@@ -365,7 +362,6 @@ After a confirmed change the record is written back with Btrieve's update
 (operation 3).  Then the record is shown again (show_player_record) and its
 answer decides: N (0) leaves the editor, Q (1) leaves it with the answer 1,
 which stops the record loop, anything else asks for the next item.
-Original address: 0000:09CD.
 */
 STATIC int edit_player_record(void) {
   char choice[4];       /* the answer: an item number or D      */

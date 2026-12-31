@@ -20,10 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dos
 
 HERE = Path(__file__).resolve().parent
-SRC, KITS = HERE / 'src', Path.home().joinpath('agent/dedos/reconstructions/games/excalibur-utils/toolchain')
+SRC, KITS = HERE / 'src', Path(os.environ.get('EXCALIBUR_TOOLCHAIN', str(HERE / 'toolchain')))
 BUILD, OUT, REF = HERE / 'build', HERE / 'out', HERE / 'ref'
-GAMES = Path(os.environ.get('EXCALIBUR_ARCHIVES', '/home/retroreverse/Claude/ibw/bbs/software/'
-                            'MAJORBBS-WORLDGROUP/2 Modules/Games/Excalibur'))
+GAMES = Path(os.environ.get('EXCALIBUR_ARCHIVES', str(HERE / 'archives')))
 A211 = 'Excalibur 2.11 DOS [2b1e9f].zip'       # Worldgroup copy, March 1996
 A211B = 'Excalibur 2.11 DOS [542a23].zip'      # The Major BBS 6 copy, April 1996
 A20 = 'Excalibur 6.2x DOS.zip'                 # 1.9.2, July 1995

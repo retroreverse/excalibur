@@ -55,7 +55,6 @@ there is one.  It is taken from the vault first, then from the purse, then by
 taking knights (10 GPs each, rounded up), who join the guard of Camelot (the
 county record's knights field, vda->cnty.knights), and last by taking potions
 (25 GPs each, rounded up).
-Original address: 4:0000.
 */
 void taxman_collects_tax(void) {
   int count = 0;    /* the number of cities owned          */
@@ -332,7 +331,6 @@ line for each step, and the steps are:
  7  Penalties of the players are counted down by one.
  8  Messages older than the option MSGLIFE days are deleted.
  9  News items older than the option NEWSLIFE days are deleted.
-Original address: 4:0AA3.
 */
 void xclibur_midnight_cleanup(void) /* the daily maintenance (mcurou)       */
 {
@@ -776,7 +774,6 @@ first byte of the record) asks for:
    anything else: the record is garbled.
 Unless the ruler has to decide (state 37) the routine ends by injecting
 input 240, so that the next case is looked for at once.
-Original address: 4:197C.
 */
 void kings_court_session(void) /* the King's court, states 34, 35      */
 {
@@ -1042,7 +1039,6 @@ clear message, or eight newlines without ANSI), the extra ANSI message follows,
 then the IRS message, in which the master of the treasury asks for the new tax
 rate of Camelot (the Taxman collects it from the nobles who leave the city),
 and the input state moves on to 40.
-Original address: 4:22E5.
 */
 void prompt_king_tax_rate(void) /* ask the King for the tax rate        */
 {
@@ -1074,7 +1070,6 @@ returns 1 when the keyword is valid for this system and 0 when it is not;
 the input routine's first state and the daily maintenance set the demo
 flag from the result (a registered system runs the full game, any other
 system the demonstration).  The steps are the original's, unchanged.
-Original address: 4:23D5.
 */
 int check_registration_key(           /* is the registration keyword right?   */
                            char* key) /*   the keyword typed                  */
@@ -1240,7 +1235,6 @@ copy of the new record, so nobody keeps playing with an out-of-date one.
 When the record is not in the file the error report "Player not found!" is
 made.  Last, the module's shared copy of the player is refreshed when it is
 the same player.
-Original address: 4:263C.
 */
 void save_player_record(/* write back a player record          */
                         struct player* plr) /*   the record to save */

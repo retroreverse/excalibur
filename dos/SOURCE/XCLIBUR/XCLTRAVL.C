@@ -43,7 +43,6 @@ smaller side.  The routine prints the status of the battle, the outcome,
 and, when the highwaymen win, takes the player's gold and potions; the
 other party is then mailed the news.  The word unk_0x266 of the data area
 counts the player's own dead.
-Original address: 3:0000.
 */
 void highwayman_encounter(void) {
   int amulet;    /* 1 when the amulet won them over       */
@@ -231,7 +230,6 @@ letter B, row 3) is told.  If every try fails the beggar only thanks them.
 The payment is taken from the gold and the player's standing rises by 1.
 Answered anything else: the beggar is kicked and cursed and the standing
 falls by 5.  Both ways end with the road menu at state 110.
-Original address: 3:09A9.
 */
 void beggar_encounter(void) {
   char place[3]; /* the map place told: letter, digit     */
@@ -380,7 +378,6 @@ upon the player, names the city to travel to and the class to choose there, and
 promises a charm to a player who is quick of mind.  Bit 0x4000 of
 status_bits records that the meeting has happened; it is set at the
 end and the routine does nothing when it is already set.
-Original address: 3:0E34.
 */
 STATIC void old_man_encounter(void) {
   char text[80]; /* the line naming the city              */
@@ -438,7 +435,6 @@ the colour codes, then the menu of the market (hire a cutpurse or
 mercenary, hire or sell knights, buy potions, return) or, for a player with
 bit 2 of status_bits set, only the short "Choices" line.
 The next input state is 320.
-Original address: 3:0F9F.
 */
 void show_black_market_menu(void) {
   if (uacoff(usrnum)->ansifl & 1) {
@@ -463,7 +459,6 @@ Reports an error in the game: copies the text of the error, sets the
 error flag (5:025E), shows the "Excalibur! Error" notice to the sysop's
 console and a regretful message to the player, and ends the player's
 session in the game (state 0).
-Original address: 3:1046.
 */
 void report_game_error(char* what) {
   char text[66]; /* the copy of the error text            */
@@ -487,7 +482,6 @@ The scolding for a player who has not enough money (nine callers): the
 first part (BUMSRUSH, "Thou art a Rogue and a Scoundrel") and the second
 part (LETTERS4, the player is escorted to the exit), with the colour
 codes before and between.
-Original address: 3:10D8.
 */
 void scold_penniless_player(void) {
   if (uacoff(usrnum)->ansifl & 1) {
@@ -514,7 +508,6 @@ owner who is present the player is told so (OWNRHERE), and the owner's
 knights (plr2.knights) join the guards (RTNUJOIN) and are added to the
 county's count (cnty.knights).  The routine ends by calling the name
 formatter when the city's record does not carry the player's name.
-Original address: 3:1133.
 */
 void attack_city(void) {
   int found; /* the owner of the city, 0 for none     */
@@ -592,7 +585,6 @@ key and key number given, and when it is found marks it closed (status
 8), stamps it with today's date text taken from the player's record
 (last_played) and stores the text given (the verdict, 80 characters).  When
 the case cannot be read the player is told the sysop will be notified.
-Original address: 3:14F2.
 */
 void close_court_case(char* name,    /* the key value to look the case up by  */
                       char* verdict, /* the text to store with the case       */
@@ -623,7 +615,6 @@ Prints a line of text centred in 80 columns (143 callers): the text is
 preceded by blanks to the middle, padded with blanks to column 79 and
 ended with a newline.  A text too long to centre is printed as it is.
 Sends the output to the player at once.
-Original address: 3:15AB.
 */
 void print_centred_line(char* text) {
   char* line; /* the work line of 80 characters + NUL  */
@@ -669,7 +660,6 @@ city is defended and bit 4 of the city's flag_bits (vda->town.flag_bits) is
 set, otherwise the tribute will be paid.
 Last, the screen colour is put back and the two helpers run (3:92E4
 with the city number, 3:94EA with the map place).
-Original address: 3:16AF.
 */
 void post_city_guards(void) {
   char text[80]; /* the line shown centred                */
@@ -839,7 +829,6 @@ follows: some knights are lost (a share of the retinue, more in the heat)
 and in the open country the second player records of the place are
 searched for a rival standing there, who is announced.  In a city the
 visit screen runs (except in Camelot).  The "hit enter" prompt ends it.
-Original address: 3:1C83.
 */
 void arrive_at_map_place(char carried) /*   0 plain move, 1 carried           */
 {
@@ -1157,7 +1146,6 @@ used as a scratch pad that names the opponent for the battle: the city's
 name (town.key0), the player's date text (last_played), the title "The
 Sire" and "of <county name>" (the county record's name, cnty.key2).
 The helper at 3:6284 then asks how many knights are risked in the battle.
-Original address: 3:28E4.
 */
 STATIC void start_city_battle(void) {
   vda->plr.unk_0xFF = 0;                 /* unk_0xFF cleared          */
@@ -1182,7 +1170,6 @@ mailed to the sender, a player found by name with key 4
 goes to the thief's master's purse (the other player's record, plr2.gold) with
 a mail message that tells the master of it.  At the end the sender's text,
 thugs and the shout are cleared and the state goes back to 200.
-Original address: 3:29B8.
 */
 void cutpurse_encounter(void) {
   char text[80]; /* the message line being built          */
@@ -1303,7 +1290,6 @@ vda->unk_0x266 count the rounds won and the rounds fought.  The first
 side to win two rounds wins the stakes from the other's record; the loser
 is mailed an account of the duel.  The states 1642 to 1648 are
 only marks of progress.
-Original address: 3:2FA7.
 */
 void plains_duel_for_stakes(void) {
   char him[4]; /* "him" or "her" (the opponent)         */
@@ -1786,7 +1772,6 @@ counts as none, which is the answer "run".
   - The player's knights wiped out: the player is sent home, the ruler is told.
   - Otherwise the new troop counts are stored and the question is asked
     again (state 284 and the run-or-fight prompt).
-Original address: 3:4702.
 */
 void resolve_city_battle_round(void) {
   unsigned int enemies; /* the enemy troops still standing       */
@@ -2182,7 +2167,6 @@ amount is stored in flat_rate, those credits are given back with
 dedcrd and the player is told so.  The record is written back with
 dupdbtv and a failure of that write is reported to the sysop.  Last, a
 user who is not in state 25 is moved to the state that 2:BB03 returns.
-Original address: 3:57BB.
 */
 void check_new_day_on_logon(void) {
   int found;              /* did the player's record exist?        */
@@ -2236,7 +2220,6 @@ key number given (4 is the character's name, the way the callers use it)
 and leaves the record in the second player record of the volatile data area,
 plr2 (+0x110).  Returns the Btrieve result: non-zero when the record
 was found.
-Original address: 3:59D2.
 */
 int load_other_player(char* key,  /* the key value to look for             */
                       int keynum) /* the key number of the lookup          */
@@ -2259,7 +2242,6 @@ returns -1).  Otherwise one of the 13 duel texts DUEL1 + 0 to 12 is shown
 (the player's weapons and the stranger's choose the group, chance picks
 within it).  Returns 0 when the text is one of the lost duels (0 and 1,
 6 to 9, 12) and 1 when the player wins; the state becomes 640.
-Original address: 3:5A26.
 */
 STATIC int play_weapons_duel(void) {
   char pick;        /* the stranger's weapons, 0 to 2        */
@@ -2343,7 +2325,6 @@ who is not in state 200 is shown the sage's message MMHELP and the main menu
 centred lines about choosing a letter, and the state becomes 10.  Anywhere
 else the farmer's message QMHELP is shown with the possessive twice, the
 object and the subject, and the state becomes 300.
-Original address: 3:5CBE.
 */
 void ask_for_help_in_camelot(void) {
   char obj[4];  /* "him" or "her"                        */
@@ -2407,7 +2388,6 @@ when the gold covers the number times the price, the knights (+0x55) are
 added, the cost is taken from the gold and the player is told how many
 knights and how much gold they have now; if not, the player is scolded.  At the
 end the output is sent and the state goes to 200 or 110 as above.
-Original address: 3:5E6D.
 */
 void hire_knights(void) {
   char* opt;    /* the price option text (allocated)     */
@@ -2492,7 +2472,6 @@ void hire_knights(void) {
 A small message routine: the "hit Enter" line is shown.  A player with
 ANSI turned on first gets the colour message (message 237), then every
 player gets message 69, and the output is sent.
-Original address: 3:623A.
 */
 void show_hit_enter_prompt(void) {
   if (uacoff(usrnum)->ansifl & 1) {
@@ -2510,7 +2489,6 @@ plr.knights) is asked how many of them they will risk in the battle; one
 without knights skips the question: the two words unk_0x264 and unk_0x266
 of the volatile data area are cleared, the typed number is set to "0"
 and the routine at 3:4702 carries on with the battle.
-Original address: 3:6284.
 */
 void ask_knights_to_risk(void) {
   usrptr->substt = 280; /* the battle question       */
@@ -2543,7 +2521,6 @@ first when it is too long) until it is free (or 99 numbers have been
 tried), and the player is told their new name.  Last the user is put in state
 25 and asked whether they want to be known by a different name while they
 play.
-Original address: 3:6314.
 */
 STATIC void create_new_player(void) {
   unsigned char i; /* the map entry, the number    */
@@ -2635,7 +2612,6 @@ state.  In that state the answer is read from cmd_char: K (kill) shows
 message 171 and clears the city's flag bits (town.flag_bits); S (spare)
 shows message 151 and sets them to 2.  Any other answer is told that they
 MUST decide.  After a valid answer the user is put in state 286.
-Original address: 3:680A.
 */
 void ask_kill_or_spare(void) {
   if (usrptr->substt != 285) {
@@ -2679,7 +2655,6 @@ vault (potions, gold, vault) go to the other player's record (plr2), the
 captured player has nothing left of them, their daily counts are reset and both
 records are marked "rate again" (status_bits, 0x200) and the other player's is
 saved.
-Original address: 3:6924.
 */
 STATIC void battle_lost_all_knights(unsigned int enemies_left) {
   int roll; /* the chance to escape          */
@@ -2743,7 +2718,6 @@ share comes to nothing), and they reappear at a random place of the map (a
 letter A-Z and a digit 0-9, key1), which is announced centred.  The city
 routine at 3:1C83 then takes over for the new place and the rating is
 marked to be calculated again (status_bits, 0x200).
-Original address: 3:6B64.
 */
 STATIC void wander_off_the_map(void) {
   char text[80];     /* the line shown centred        */
@@ -2798,7 +2772,6 @@ is deleted, the count goes down and the
 Master of the post burns it.  When more mail follows the player is asked
 to press Enter (state 560), otherwise they are sent back to the map
 (state 200, or 110 in Camelot) with an injected Enter.
-Original address: 3:6D07.
 */
 void read_mail(void) {
   int i;     /* the messages stepped over     */
@@ -2890,7 +2863,6 @@ kept by the compiler).  The bit is set, the matching joust message
 (PJOUST0 to PJOUST5) is shown, in green for an ANSI user, and the old
 state is restored.  The answer is 1 for the first three results (0-2),
 otherwise 0.
-Original address: 3:70C9.
 */
 STATIC int draw_joust_result(void) {
   char roll;    /* the joust result, 0 to 5      */
@@ -2921,7 +2893,6 @@ Writing a message record.  The record vda->msg of the volatile data
 area is inserted into the message file.  When that fails, the sysop gets
 the error and the player a screen about the carrier pigeon killed by an
 archer; their mail count (unk_0xFF) is set to 9.
-Original address: 3:71E0.
 */
 void store_mail_message(void) {
   int found; /* the result of the file call   */
@@ -2951,7 +2922,6 @@ void store_mail_message(void) {
 
 /*
 A message is shown (message 21, COST100) and the user's state becomes 275.
-Original address: 3:72A6.
 */
 void ask_king_patrol_decree(void) {
   prfmsg(COST100);
@@ -2963,7 +2933,6 @@ void ask_king_patrol_decree(void) {
 /*
 The printfile function of the game was never finished: the player is told
 so.  Nothing in the module calls this routine.
-Original address: 3:72DB.
 */
 STATIC void print_file_not_ready(
     int unused) /* (sic) an argument nobody passes */
@@ -2981,7 +2950,6 @@ newest item is announced with "Hear Ye!  Hear Ye!"; each older one with
 headline in yellow and the text in cyan.  An empty file gives "All is
 quiet in Camelot".  The player is then told in white to press on, and
 the screen is flushed.
-Original address: 3:7308.
 */
 void read_town_crier_news(void) {
   struct news item; /* the news record being shown          */
@@ -3035,7 +3003,6 @@ is found and stands in the same place as the player, the county kind
 record (the sender "A Friend", the date from the player's own record, no text)
 and asks the knights to risk it (3:6284).  When the named player has gone
 elsewhere the player is told they left hurriedly.
-Original address: 3:747F.
 */
 void meet_named_player(void) {
   int found; /* did the second player's record exist? */
@@ -3068,7 +3035,6 @@ void meet_named_player(void) {
 
 /*
 The "What do you do?" prompt of an encounter: two centred lines.
-Original address: 3:7644.
 */
 void show_run_or_fight_prompt(void) {
   print_centred_line("What do you do?");
@@ -3095,7 +3061,6 @@ are told; the scout is lost (FLAYED).  Elsewhere the scout reports the
 county and who else is there (the herald of other players in the same
 place), the player awards the scout a medal, and one more turn is used.  Last
 the player goes back to the place they stood in, state 200.
-Original address: 3:7662.
 */
 void send_out_scout(void) {
   int bad;      /* the scout stepped off the map        */
@@ -3307,7 +3272,6 @@ KNTBUY) times the number is added to gold, the King's guard (cnty.knights)
 grows by the knights sold, and a sale of more than 24 knights is posted in
 the town crier's news.  The player is told what they have left, and the state
 becomes 200 in the outlaw places and 110 elsewhere.
-Original address: 3:7E0E.
 */
 void sell_knights(void) {
   int found;        /* the result of the news insert        */
@@ -3413,7 +3377,6 @@ Recording a penalty.  A penalty record (PNLTYFIL) is built in a local: the
 name (key 0), the amount (days), a kind character (kind) and the date text
 of the player record (last_played) copied into set_date; it is then
 inserted.
-Original address: 3:8380.
 */
 void record_penalty(char* char_name, /* the name, the record's key 0         */
                     int* amount,     /* the amount, days                      */
@@ -3443,7 +3406,6 @@ its guard dismissed).  Otherwise the dragon wins: the player's moves used grow
 by 3 (to at most 20, or 30 for the King), half their knights are lost
 (rounded down), and a player left without knights who is carrying gold has
 it taken into the hoard.
-Original address: 3:83F7.
 */
 void fight_the_dragon(void) {
   char* odds_text;  /* the odds from the options            */
@@ -3591,7 +3553,6 @@ where they wish to go (state 360) and keeps the count in unk_0xFF.
 State 360: the place typed (typed_text) is repeated with the knights taken
 (unk_0xFF) and the cost in potions (unk_0xFF plus one), and the player is
 asked whether that is right (state 370).
-Original address: 3:89F9.
 */
 void travel_by_potion(void) {
   char text[82]; /* the line about the ruler, centred    */
@@ -3725,7 +3686,6 @@ routine is called with 0; a step off the edge of the map sends them to the
 wander-off-the-map mishap (3:6B64) instead.  Every other state calls the
 city routine with 1.  Afterwards the state becomes 200 unless the city
 routine left it at 270 or 265.
-Original address: 3:8E3D.
 */
 void move_on_the_map(void) {
   int left;        /* the moves the player has left today  */
@@ -3887,7 +3847,6 @@ The local copy is written back, and then every user on line whose volatile
 data area holds the same city (same number) gets a copy of the user's city
 record, so that nobody goes on with an out-of-date city.  When the city is
 not in the file the error report "Cannot update city!" is made.
-Original address: 3:92E4.
 */
 void save_city_record(/* write the city record back to the file */
                       int* city_num) /*   the key of the city (its number) */
@@ -3939,7 +3898,6 @@ record (vda->cnty), and the copy is written back.  Then every user on line
 whose volatile data area holds the same county (same map code) gets a copy
 of the user's county record.  When the county is not in the file the error
 report "Cannot update county!" is made.
-Original address: 3:94EA.
 */
 void save_county_record(/* write the county record back to file */
                         char* map_code) /*   the map code of the county */
@@ -3977,7 +3935,6 @@ knights to sell, the knights to hire).  A player who is not the King is
 told that their wit draws them closer to the headsman's axe; the King is told
 that the low humour does not become them.  ANSI users get the yellow before
 and the white after.
-Original address: 3:965F.
 */
 void scold_jester(void) /* scold a jester                       */
 {
@@ -4017,7 +3974,6 @@ typed_text, a turn never undoing the one before it), the counters unk_0xFF
 and unk_0x103 are cleared, and the player is asked which way to go
 at the first intersection (state 347).
 Any other state sends them back to 200 and asks for the rating to be saved.
-Original address: 3:96EA.
 */
 void warlock_riddle_encounter(void) /* the wizard's lair                    */
 {
@@ -4207,7 +4163,6 @@ void warlock_riddle_encounter(void) /* the wizard's lair                    */
 Advice after a city has been won.  The message POSTAGRD ("It would be wise
 to post a guard, %s in order to protect thy newly won fief.") is shown with
 the player's title (key3) filled in.
-Original address: 3:9E2C.
 */
 STATIC void advise_posting_a_guard(
     void) /* advise the new owner to post a guard */
@@ -4242,7 +4197,6 @@ takes the throne.  What happens, in order:
     input state 310; otherwise the state is 110;
   - the King's city is set up as Camelot (the city record's owner becomes
     the King's name, flags cleared) and the city and county are saved.
-Original address: 3:9E66.
 */
 STATIC void take_the_throne(void) /* the throne is taken                  */
 {

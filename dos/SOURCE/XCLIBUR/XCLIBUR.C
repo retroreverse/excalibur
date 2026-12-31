@@ -112,7 +112,6 @@ sysop's options give.  It reserves the per-user data area, counts the
 players on file (key 3 holds one record per player) and looks up the
 King, or else the Queen, of Camelot; with neither on file it reports an
 error at the console and sets the error flag.
-Original address: 2:0000.
 */
 void EXPORT init__xclibur(void) {
   char key;      /* key value for the player count        */
@@ -248,7 +247,6 @@ letter is written (500), the addressee chosen (510, 520) and the mail read
 (550, 560).  States 600 to 640 are the stages of a duel on the plains for
 stakes, run by plains_duel_for_stakes: the weapons (600, 610), the terms
 (620), the kind of duel (630) and the duel itself (640).
-Original address: 2:02ED.
 */
 STATIC int xclibur_input(void) {
   unsigned char ok;           /* yes/no result of a check or lookup    */
@@ -3396,7 +3394,6 @@ the letter is sent, unless the mail counter of the player's record
 mailing is cancelled.  Either way the player is asked to press Enter, the
 mail counter is cleared, and the state goes back to the Camelot menu
 (110), or to the other menu (200) when the player is not in Camelot (M5).
-Original address: 2:679E.
 */
 STATIC int finish_mail_message(int cancel) {
   char* p; /* walks the text of the message         */
@@ -3449,7 +3446,6 @@ for the King in Camelot) and C otherwise; in a county of kind 3 or 5, + for
 a King with more than 99 of the knights count; W at the secret place named
 by the text at 5:01A4; and ? always. With the show flag set the prompt is
 printed.
-Original address: 2:6988.
 */
 STATIC void build_questing_prompt(
     int show,      /* 1: print the prompt as well           */
@@ -3533,7 +3529,6 @@ a number and put in the century of 1900, or 2000 for years before 1970;
 the month is the number at the start, the day the number behind the first
 slash.  The conversion is the library's dostounix at midnight.  The
 routine is called from many places, among them the demo-period check.
-Original address: 2:6DD6.
 */
 int date_text_to_day_number(char* date) {
   struct time t;   /* the time of day: always midnight      */
@@ -3579,7 +3574,6 @@ sent away (state 31); a defendant or the King has "no comment" written
 into the case instead.  The ordinary end of the routine asks for Enter
 and goes back to the Camelot menu (110), or to 200 away from Camelot
 (M5).  Always returns 1.
-Original address: 2:6EBC.
 */
 STATIC int finish_court_deposition(int cancel) {
   char* p;        /* walks the text of the message         */
@@ -3740,7 +3734,6 @@ STATIC int finish_court_deposition(int cancel) {
 Close the module's files when the system shuts down (the module block's
 finish routine): the two message files and the seven Btrieve files, the
 last opened first.
-Original address: 2:7530.
 */
 STATIC void xclibur_shutdown(void) {
   clsmsg(game_msgs);
@@ -3762,7 +3755,6 @@ potions times 25 (the formula of 4:263C). The King's record is looked up
 in the player file by its key, read in full, written back, and the flag
 that asks for a new rating (0x200) is cleared; with no such record the
 error is reported. The state is then set to 0, which leaves the game.
-Original address: 2:75C8.
 */
 STATIC int exit_game_save_king(void) {
   char found;        /* result of the Btrieve lookup          */
@@ -3791,7 +3783,6 @@ area (vda->town).  A city that is not on file is reported as a game
 error.  The routine leaves three marks in the substate word of the user
 while it works (990, 991 and 993: where a crash would have been), and
 gives the word back as it was.
-Original address: 2:7691.
 */
 void load_city_record(int city) {
   int saved;    /* the substate on entry                 */
@@ -3846,7 +3837,6 @@ two (the first space of the input is looked for).
     the state goes to 33, to take the text of the grievance.
 State 31: the player is told to be ashamed and goes back to state 110.
 
-Original address: 2:7755.
 */
 STATIC int file_court_charge(void) {
   int found;     /* result of the last Btrieve query      */
@@ -4131,7 +4121,6 @@ rating" bit (0x200) is set in the flag word status_bits of the player's
 record (the top four bits are cleared first), the record is saved with
 the routine at 4:263C, the hang-up call is passed on, and the input state
 is set to 400, the state of a user who is gone.
-Original address: 2:81CC.
 */
 STATIC void xclibur_hangup(void) {
   if (usrptr->state == module_num) {
@@ -4154,7 +4143,6 @@ meets highwaymen and asks how many to hire at the price the sysop set
 CUTPRIC) and asks the player to accept it (state 153); anything else
 sends the player back to the main streets (state 200, or 110 in Camelot,
 "M5") with the Camelot menu to be shown again.  Returns the new state.
-Original address: 2:8236.
 */
 STATIC int road_fork_choice(void) {
   char* price; /* the price from the option file        */
@@ -4262,7 +4250,6 @@ tithe of the day has been taken):
     quarter of their purse to its poor and the owner's name is cleared.  A
     city that refuses to pay tribute shows its captain's defiance.
 
-Original address: 2:8568.
 */
 void visit_city(void) {
   int tax;       /* taxes or conscripts taken            */
@@ -4540,7 +4527,6 @@ a lord or lady) and is shown the question.  The screen is cleared first
 printed centred.  The input state becomes 50, which takes the answer, and
 is returned.
 
-Original address: 2:90F1.
 */
 STATIC int ask_information_choice(void) {
   char text[80]; /* the question being built              */
@@ -4590,7 +4576,6 @@ one more joust today.  Bits of the flag word status_bits used here: 1 the
 King, 0x200 recompute the rating, 0x400 the player has already seen the
 menu; the top four bits (0xF000) are cleared when a joust is over.
 
-Original address: 2:91D5.
 */
 STATIC int tiltyard_joust(void) {
   unsigned int prize;  /* the gold for beating the opponent      */
@@ -4872,7 +4857,6 @@ knights sold back the price is KNTBUY (BMKNTBUY in A0 and Z9 when the
 player has knights to sell).  The prices are read from the options file
 by stgopt, which returns allocated text that is freed at the end.
 
-Original address: 2:9BEB.
 */
 STATIC void show_knight_shoppe(void) {
   char text[80];          /* a line of text being built            */
@@ -4999,7 +4983,6 @@ the case is at (waiting for the defendant, awaiting the court, the
 citizens being polled, the vote tally, or the verdict).  With no case
 left, the list ends and the player is sent back to the Camelot menu
 (state 110).
-Original address: 2:A0CD.
 */
 STATIC int show_next_court_case(void) {
   char found;         /* result of the last Btrieve call       */
@@ -5173,7 +5156,6 @@ STATIC int show_next_court_case(void) {
 /*
 The log-off message (module block, lofrou): the game's farewell text
 with the user-ID of the player who is leaving.
-Original address: 2:A669.
 */
 STATIC int xclibur_logoff(void) {
   setmbk(game_msgs);
@@ -5186,7 +5168,6 @@ STATIC int xclibur_logoff(void) {
 
 /*
 The log-on message (module block, lonrou): the game's welcome text.
-Original address: 2:A6B9.
 */
 STATIC int xclibur_logon(void) {
   setmbk(game_msgs);
@@ -5205,7 +5186,6 @@ started at 1, and the state moves on to the name input (510).  When the
 name has been accepted the routine is called again and explains the
 message (up to 400 characters, signed automatically) and moves to the
 message input (500).
-Original address: 2:A6F5.
 */
 STATIC int prompt_for_mail_message(void) {
   if (usrptr->substt != 520) {
@@ -5245,7 +5225,6 @@ guards when bit 0x80 of the flag word says the player is confined; the
 King (bit 1) is sent on at once.  The menu text is chosen by the long-menu
 bit and the King bit, and carries the demo notice while the demo flag is
 set (the demo flag test is kept exactly as the original).
-Original address: 2:A7D6.
 */
 STATIC int camelot_menu_command(void) {
   int roll; /* chance of an event in Camelot         */
@@ -5422,7 +5401,6 @@ separator and the place's letter) and shows it afterwards:
   * The legend follows, with the dragon's place ("The DRAGON is at ..."), and
     the county of the player's place is read again.
 It is called by the Camelot menu command M and by the Questing menu's M.
-Original address: 2:AB7F.
 */
 STATIC int show_kingdom_map(void) {
   unsigned char here; /* the digit of the player's row        */
@@ -5769,7 +5747,6 @@ input state:
     the player (court book, stage 0) opens the defence dialogue; the King
     is sent to the court session instead if a case is still open.
 Returns the input state for the next call.
-Original address: 2:BB03.
 */
 int show_status_and_pay_wages(char newday) /*   1 when a new day has begun */
 {
@@ -6304,7 +6281,6 @@ Camelot menu (any state outside the 130s):
 The routine returns the new state of the user.  Original defects kept:
 the tests of count in the buying branch and in the selling prompt can
 never be false (they are redundant), and "(sic)" marks them below.
-Original address: 2:D03A.
 */
 STATIC int sorceress_potion_shop(void) {
   int most;      /* number of potions they can pay for  */
@@ -6564,7 +6540,6 @@ It sets the input state 250 and returns 0.
 Original defects kept: for exactly one potion the routine makes the word
 singular but then prints nothing, so a player with one potion is not told
 of it; "Thou has an amulet" is the original's text.
-Original address: 2:DBFF.
 */
 STATIC int show_questing_menu(void) {
   char moves[8];     /* moves used, or potions as text       */
@@ -6771,7 +6746,6 @@ The tests of the commands + T C and G end in an `else { break; }` that
 the original's code has (an empty else leaves other jumps); it changes
 nothing the player sees.  The routine
 ends in a `return;` after the switch for the same reason.
-Original address: 2:E309.
 */
 STATIC void questing_menu_command(void) {
   int left; /* moves left today                     */
@@ -6946,7 +6920,6 @@ town file found for the player's name, counted by reading them one after
 the other).  The list stops after ten players and
 asks "Continue? Y/n"; at the end of the list the player goes back to the
 saved state.
-Original address: 2:E81A.
 */
 STATIC int list_royal_pecking_order(void) {
   int more;      /* result of the fief count             */
@@ -7106,7 +7079,6 @@ sets it to 952 + 10 * (letter - 'A') + digit before the county file is
 selected, to 1952 + the same before the read and to 2952 + the same after
 it, and restores the saved state at the end.  A county that is not found
 is reported as a game error.
-Original address: 2:EEE7.
 */
 void find_county_by_code(char* where) {
   int oldstate; /* the state word, put back at the end  */
@@ -7132,7 +7104,6 @@ Dead code (nothing calls it): sends the user in "othusn" the text in the
 print buffer as an urgent message, switches the user's output on, sets
 the flag bit 2 of that user and prints the message in the module's state
 word, if there is one.  Returns 1.
-Original address: 2:EFFD.
 */
 STATIC int send_prfbuf_to_other_user(void) {
   btuxmn(othusn, prfbuf); /* send the text of the print buffer    */
@@ -7158,7 +7129,6 @@ back to 110.  Otherwise the difference between the purse and the answer
 goes into the vault (a negative one takes gold out), bit 0x200 of the
 flag word (status_bits) is set, the purse becomes the answer, the new
 sums are shown and the state goes back to 110.
-Original address: 2:F085.
 */
 STATIC int royal_vault_deposit(void) {
   long amount; /* the gold the player asks to carry    */
@@ -7239,7 +7209,6 @@ The county of the royal city "M5" and the city in it are read, the shared
 record (the ruler's) is copied into the second player record, the words
 unk_0x264 and unk_0x266 are cleared and the fight (the war routine of the
 travel file) starts.
-Original address: 2:F3EB.
 */
 STATIC void make_war_on_ruler(void) {
   if (vda->plr.status_bits & 1) { /* the King                   */
