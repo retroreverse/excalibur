@@ -15,6 +15,15 @@
 #ifndef XCLRECS_H
 #define XCLRECS_H
 
+#ifdef GCWINNT
+#pragma pack(push, 1)
+typedef short xcl_i16;
+typedef unsigned short xcl_u16;
+#else
+typedef int xcl_i16;
+typedef unsigned int xcl_u16;
+#endif
+
 /*
 The record of the player file XCLPLYRS.DAT (record length 272 (0x110)),
 one per player; the members cover the whole record with no gap.  The five
@@ -69,17 +78,17 @@ struct player {
                              /*   (string 30, duplicates); the King's     */
                              /*   record holds a stand-in name            */
   char last_played[9];       /* the date of the last session (+0x4C)      */
-  unsigned int knights;      /* the knights in the retinue (+0x55)        */
-  unsigned int potions;      /* the potions carried (+0x57)               */
-  int standing;              /* the player's standing, a score, "good     */
+  xcl_u16 knights;           /* the knights in the retinue (+0x55)        */
+  xcl_u16 potions;           /* the potions carried (+0x57)               */
+  xcl_i16 standing;          /* the player's standing, a score, "good     */
                              /*   deeds" (+0x59)                          */
-  unsigned int status_bits;  /* bit flags of the player (+0x5B), listed   */
+  xcl_u16 status_bits;       /* bit flags of the player (+0x5B), listed   */
                              /*   in the note above                       */
-  unsigned int moves_used;   /* the moves used today (+0x5D)              */
-  unsigned int jousts_used;  /* the jousts fought today (+0x5F)           */
-  unsigned int joust_losses; /* the jousts lost in a row (+0x61)          */
+  xcl_u16 moves_used;        /* the moves used today (+0x5D)              */
+  xcl_u16 jousts_used;       /* the jousts fought today (+0x5F)           */
+  xcl_u16 joust_losses;      /* the jousts lost in a row (+0x61)          */
   long gold;                 /* the gold in the purse (+0x63)             */
-  int thugs;                 /* the highwaymen ("thugs") hired against    */
+  xcl_i16 thugs;             /* the highwaymen ("thugs") hired against    */
                              /*   the player (+0x67)                      */
   char other_party[30];      /* the name of the other party (+0x69): who  */
                              /*   sent the thugs, whom a message goes to  */
@@ -87,10 +96,10 @@ struct player {
   long vault;                /* the gold in the royal vault (+0xD3)       */
   long map_seen[10];         /* the places seen on the map, a bit each    */
                              /*   (+0xD7)                                 */
-  int unk_0xFF;              /* scratch word of the game's input states   */
+  xcl_i16 unk_0xFF;          /* scratch word of the game's input states   */
                              /*   (+0xFF), see the note above             */
-  int voters;                /* the number of voters of a case (+0x101)   */
-  int unk_0x103;             /* scratch word of the game's input states   */
+  xcl_i16 voters;            /* the number of voters of a case (+0x101)   */
+  xcl_i16 unk_0x103;         /* scratch word of the game's input states   */
                              /*   (+0x103), see the note above            */
   char typed_text[11];       /* a text typed, kept between input states   */
                              /*   (+0x105)                                */
@@ -114,5 +123,9 @@ struct xmsg {
   char key1[30];     /* key 1 (+0x1C1): the sender's name (string */
                      /*   30, duplicates)                         */
 };
+
+#ifdef GCWINNT
+#pragma pack(pop)
+#endif
 
 #endif /* XCLRECS_H */

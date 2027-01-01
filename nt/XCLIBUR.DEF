@@ -1,0 +1,3 @@
+LIBRARY XCLIBUR
+EXPORTS
+    _init__xclibur @1

@@ -10,11 +10,11 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **DLL / Binary ID(s)** | `XCLIBUR.DLL (+ 2 DOS EXEs)` |
 | **Version(s)** | 1.9.2 |
 | **DOS Platform** | Yes (BC++ 3.1 NE16) |
-| **NT Platform** | No |
+| **NT Platform** | Yes (BC++ 5.0 PE32, Worldgroup 3.x NT port in `nt/`) |
 | **DOS Byte-Exact** | Whole-DLL Exact |
-| **NT Byte-Exact** | N/A |
+| **NT Byte-Exact** | Port (no original NT binary; see [RELEASE_NOTES.md](RELEASE_NOTES.md)) |
 | **Humanization** | Full |
-| **Source Unification** | DOS-only + all 15 offline utilities attached |
+| **Source Unification** | Unified DOS + NT single-source tree + all 15 offline utilities attached |
 | **Support Utilities** | 15 offline utilities in `utils/excalibur-utils/` (all byte-exact) |
 
 ## Build & Verification

@@ -3849,7 +3849,7 @@ record, so that nobody goes on with an out-of-date city.  When the city is
 not in the file the error report "Cannot update city!" is made.
 */
 void save_city_record(/* write the city record back to the file */
-                      int* city_num) /*   the key of the city (its number) */
+                      xcl_i16* city_num) /*   the key of the city (its number) */
 {
   struct usracc* uap; /* the account of the other user        */
   char found;         /* did the Btrieve lookup find it?      */

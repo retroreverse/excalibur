@@ -46,13 +46,16 @@
 The record of XCLCITYS.DAT (record length 38, TOWNFILE, opened at 2:00C2).
 A copy lives in the volatile data area, its member town (+0x23E).
 */
+#ifdef GCWINNT
+#pragma pack(push, 1)
+#endif
 struct city {
   char key0[30];          /* key 0 (+0x00): the city's name            */
                           /*   (string 30, duplicates)                 */
-  int daily_taxes;        /* the city's daily taxes in GPs (+0x1E)     */
-  unsigned int coffers;   /* the gold held by the city (+0x20)         */
-  unsigned int flag_bits; /* bit flags of the city (+0x22)             */
-  int key1;               /* key 1 (+0x24): the city number            */
+  xcl_i16 daily_taxes;    /* the city's daily taxes in GPs (+0x1E)     */
+  xcl_u16 coffers;        /* the gold held by the city (+0x20)         */
+  xcl_u16 flag_bits;      /* bit flags of the city (+0x22)             */
+  xcl_i16 key1;           /* key 1 (+0x24): the city number            */
                           /*   (integer 2)                             */
 };
 
@@ -67,10 +70,10 @@ struct county {
   char key2[21]; /* key 2 (+0x00): the county's name (string  */
                  /*   21), for example "Miasma Marsh" or      */
                  /*   "Nottingham"                            */
-  int kind;      /* kind of place (+0x15):                    */
+  xcl_i16 kind;  /* kind of place (+0x15):                    */
                  /*   0 city, 1-5 country                     */
-  int knights;   /* the county's guard knights (+0x17)        */
-  int key1;      /* key 1 (+0x19): a city number (integer 2,  */
+  xcl_i16 knights; /* the county's guard knights (+0x17)      */
+  xcl_i16 key1;  /* key 1 (+0x19): a city number (integer 2,  */
                  /*   with null): 54 in the record            */
                  /*   "Nottingham", 0 in "Miasma Marsh"; 54   */
                  /*   is the key 1 of the first city record   */
@@ -102,8 +105,8 @@ struct court {
   char complaint[401]; /* what the plaintiff said (+0x4F)           */
   char defence[401];   /* what the defendant said (+0x1E0)          */
   char statement[401]; /* the ruler's statement (+0x371)            */
-  int guilty_votes;    /* the votes of guilty (+0x502)              */
-  int innocent_votes;  /* the votes of innocent (+0x504)            */
+  xcl_i16 guilty_votes;   /* the votes of guilty (+0x502)           */
+  xcl_i16 innocent_votes; /* the votes of innocent (+0x504)         */
   char verdict[81];    /* the verdict text, 80 characters (+0x506)  */
 };
 
@@ -115,7 +118,7 @@ struct penalty {
                     /*   (string 30, duplicates)                 */
   char set_date[9]; /* the date the penalty was set (+0x1E)      */
   char kind;        /* the kind of penalty, a letter (+0x27)     */
-  int days;         /* the days still to run (+0x28)             */
+  xcl_i16 days;     /* the days still to run (+0x28)             */
 };
 
 /*
@@ -127,6 +130,9 @@ struct news {
                   /*   pairs                                   */
   char line[161]; /* the news line, 160 characters (+0x04)     */
 };
+#ifdef GCWINNT
+#pragma pack(pop)
+#endif
 
 /*
 The per-user volatile data area, reached through vdaptr (dclvda(1181) at
@@ -264,6 +270,10 @@ the maintenance (4:0C6C, 4:0C79).
 */
 extern unsigned char demo_flag;
 
+#ifdef GCWINNT
+extern HMCVFILE option_msgs;
+extern HMCVFILE game_msgs;
+#else
 /*
 5:0268: the XCLIBRSA.MCV message block (opnmsg at 2:005D), the options
 file, setmbk argument.
@@ -275,6 +285,7 @@ extern FILE* option_msgs;
 texts, setmbk argument.
 */
 extern FILE* game_msgs;
+#endif
 
 /*
 5:0270: the Btrieve file pointer of the NEWSFILE file (opened with
@@ -364,7 +375,7 @@ void record_penalty(char* char_name, int* amount, char penalty_kind);
 void fight_the_dragon(void);             /* 3:83F7 */
 void travel_by_potion(void);             /* 3:89F9 */
 void move_on_the_map(void);              /* 3:8E3D */
-void save_city_record(int* city_num);    /* 3:92E4 */
+void save_city_record(xcl_i16* city_num); /* 3:92E4 */
 void save_county_record(char* map_code); /* 3:94EA */
 void scold_jester(void);                 /* 3:965F */
 void warlock_riddle_encounter(void);     /* 3:96EA */

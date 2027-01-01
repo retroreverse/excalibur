@@ -15,9 +15,13 @@
  **************************************************************************/
 
 #include "gcomm.h"
+#ifndef GCWINNT
 #define bgnedt bgnedt_noargs /* majorbbs.h: bgnedt is a pointer there */
+#endif
 #include "majorbbs.h"
+#ifndef GCWINNT
 #undef bgnedt
+#endif
 #define XCLIBUR_OWNER
 #include "excalibr.h"
 #include "xclibrsa.h"
@@ -41,13 +45,21 @@ STATIC int royal_vault_deposit(void);      /* defined later (2:F085)   */
 STATIC void make_war_on_ruler(void);       /* defined later (2:F3EB)   */
 STATIC void build_questing_prompt(int show, char* choices); /* 2:6988 */
 STATIC int prompt_for_mail_message(void);       /* defined earlier (2:A6F5)   */
+#ifdef GCWINNT
+STATIC VOID xclibur_status(VOID);
+STATIC SHORT finish_court_deposition(SHORT cancel); /* 2:6EBC */
+STATIC SHORT finish_mail_message(SHORT cancel);     /* 2:679E, mail editor end */
+#else
 STATIC int finish_court_deposition(int cancel); /* 2:6EBC */
 STATIC int finish_mail_message(int cancel);     /* 2:679E, mail editor end */
+#endif
 STATIC int show_next_court_case(void);          /* 2:A0CD, called by state 43 */
 STATIC int show_questing_menu(void);     /* 2:DBFF, called by state 200 */
 STATIC void questing_menu_command(void); /* 2:E309, called by state 250 */
+#ifndef GCWINNT
 int bgnedt(int siz, char* buf, int tsiz, char* topic, int (*whndun)(),
            int flags); /* the editor (MAJORBBS @88, oldbgnedt) */
+#endif
 
 /*
 The file's variables, in data-layout order (data segment 5, offsets 0000
@@ -62,7 +74,11 @@ struct module xclibur_module = {
     "",                       /*   name, from XCLIBUR.MDF at init     */
     xclibur_logon,            /*   user logon supplemental routine    */
     xclibur_input,            /*   input routine if selected          */
+#ifdef GCWINNT
+    xclibur_status,           /*   status-input routine               */
+#else
     xclibur_input,            /*   status-input routine               */
+#endif
     NULL,                     /*   "injoth" routine for this module   */
     xclibur_logoff,           /*   user logoff supplemental routine   */
     xclibur_hangup,           /*   hangup (lost carrier) routine      */
@@ -78,8 +94,13 @@ BTVFILE* msg_file;       /* 5:027C  MSGFILE, the player messages */
 BTVFILE* book_file;      /* 5:0278  BOOKFILE, the court book     */
 BTVFILE* penalty_file;   /* 5:0274  PNLTYFIL, the penalties      */
 BTVFILE* news_file;      /* 5:0270  NEWSFILE, the news           */
+#ifdef GCWINNT
+HMCVFILE game_msgs;      /* 5:026C  XCLIBUR.MCV, the game texts  */
+HMCVFILE option_msgs;    /* 5:0268  XCLIBRSA.MCV, the options    */
+#else
 FILE* game_msgs;         /* 5:026C  XCLIBUR.MCV, the game texts  */
 FILE* option_msgs;       /* 5:0268  XCLIBRSA.MCV, the options    */
+#endif
 unsigned char demo_flag; /* 5:0267  demo flag, 1 = demo version  */
 char dragon_place[3];    /* 5:0264  the dragon's map code        */
 long dragon_hoard; /* 5:0260  the dragon's gold                            */
@@ -161,7 +182,11 @@ void EXPORT init__xclibur(void) {
   news_file = opnbtv(fname, 165); /* the news          */
   galfree(fname);
 
+#ifdef GCWINNT
+  dclvda(sizeof(struct vdarec)); /* the per-user data area (struct vdarec) */
+#else
   dclvda(1181); /* the per-user data area (struct vdarec) */
+#endif
 
   /* count the players: key 3 of the court book file */
   setbtv(book_file);
@@ -3395,7 +3420,15 @@ mailing is cancelled.  Either way the player is asked to press Enter, the
 mail counter is cleared, and the state goes back to the Camelot menu
 (110), or to the other menu (200) when the player is not in Camelot (M5).
 */
+#ifdef GCWINNT
+STATIC VOID xclibur_status(VOID) {
+  (VOID)xclibur_input();
+}
+
+STATIC SHORT finish_mail_message(SHORT cancel) {
+#else
 STATIC int finish_mail_message(int cancel) {
+#endif
   char* p; /* walks the text of the message         */
 
   usrptr->state = module_num;
@@ -3575,7 +3608,11 @@ into the case instead.  The ordinary end of the routine asks for Enter
 and goes back to the Camelot menu (110), or to 200 away from Camelot
 (M5).  Always returns 1.
 */
+#ifdef GCWINNT
+STATIC SHORT finish_court_deposition(SHORT cancel) {
+#else
 STATIC int finish_court_deposition(int cancel) {
+#endif
   char* p;        /* walks the text of the message         */
   char found;     /* result of the last Btrieve call       */
   char who[7];    /* "bow" or "curtsy"                     */
@@ -3793,7 +3830,14 @@ void load_city_record(int city) {
   usrptr->substt = 990;
   setbtv(town_file);
   usrptr->substt = 991;
+#ifdef GCWINNT
+  {
+    xcl_i16 city_key = (xcl_i16)city;
+    found = obtbtv(&vda->town, &city_key, 1, 5);
+  }
+#else
   found = obtbtv(&vda->town, &city, 1, 5);
+#endif
   rstbtv();
   if (!found) {
     sprintf(msg, "City # %d not found!", city);
@@ -7108,7 +7152,11 @@ word, if there is one.  Returns 1.
 STATIC int send_prfbuf_to_other_user(void) {
   btuxmn(othusn, prfbuf); /* send the text of the print buffer    */
   btuoes(othusn, 1);
+#ifdef GCWINNT
+  usroff(othusn)->flags |= 2; /* flag bit 2 of the other user         */
+#else
   user[othusn].flags |= 2; /* flag bit 2 of the other user         */
+#endif
   if (msg_to_show) {
     prfmsg(msg_to_show);
   }
